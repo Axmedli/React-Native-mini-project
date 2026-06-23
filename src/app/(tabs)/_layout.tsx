@@ -1,4 +1,4 @@
-import { Stack, Tabs } from "expo-router";
+import { Tabs } from "expo-router";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { useMMKVBoolean } from "react-native-mmkv";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
@@ -58,31 +58,6 @@ export default function TabsLayout() {
         }}
       />
 
-      <Tabs.Screen
-        name="payment"
-        options={{
-          headerShown: false,
-          tabBarIcon: ({ color, focused }) => (
-            <View
-              style={{
-                width: 48,
-                height: 48,
-                borderRadius: 24,
-                borderWidth: focused ? 5 : 0,
-                borderColor: focused ? "#0004eb" : "transparent",
-                alignItems: "center",
-                justifyContent: "center",
-              }}
-            >
-              <Ionicons
-                name={focused ? "card" : "card-outline"}
-                size={33}
-                color={color}
-              />
-            </View>
-          ),
-        }}
-      />
       <Tabs.Screen
         name="expenses"
         options={{

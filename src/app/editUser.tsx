@@ -11,6 +11,7 @@ import React, { useEffect, useState } from "react";
 import { useMMKVObject } from "react-native-mmkv";
 import { useRouter } from "expo-router";
 import { KeyboardAwareScrollView } from "react-native-keyboard-aware-scroll-view";
+import { Ionicons } from "@expo/vector-icons";
 
 const EditUser = () => {
   const router = useRouter();
@@ -53,10 +54,10 @@ const EditUser = () => {
     router.back();
   };
 
-  useEffect(()=>{
-    userInfo.name && setFormData(userInfo)
-  }, [])
-  
+  useEffect(() => {
+    userInfo.name && setFormData(userInfo);
+  }, []);
+
   return (
     <TouchableWithoutFeedback onPress={Keyboard.dismiss}>
       <KeyboardAwareScrollView
@@ -69,6 +70,14 @@ const EditUser = () => {
         keyboardShouldPersistTaps="handled"
       >
         <View className="flex-1 bg-white px-8 justify-center gap-4">
+          <TouchableOpacity
+            className="absolute top-9 left-0 p-2"
+            onPress={() => router.back()}
+            accessibilityLabel="Back"
+          >
+            <Ionicons name="arrow-back" size={36} color="#000000" />
+          </TouchableOpacity>
+
           <Text className="text-4xl font-medium ">Edit your info</Text>
           <View className="gap-2">
             <Text className="mb-1">Name</Text>
@@ -79,7 +88,6 @@ const EditUser = () => {
               placeholderTextColor="#aaaaaa"
               defaultValue={userInfo?.name || ""}
               className="border border-zinc-300 pl-3 text-black rounded-lg"
-              
             />
             {errors.name ? (
               <Text className="text-red-500">{errors.name}</Text>

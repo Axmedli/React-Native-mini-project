@@ -11,6 +11,7 @@ import React, { useEffect, useState } from "react";
 import { useMMKVObject } from "react-native-mmkv";
 import { useRouter } from "expo-router";
 import { KeyboardAwareScrollView } from "react-native-keyboard-aware-scroll-view";
+import { Ionicons } from "@expo/vector-icons";
 
 const AddCart = () => {
   const [userInfo, setUserInfo] = useMMKVObject("userInfo");
@@ -73,6 +74,18 @@ const AddCart = () => {
     }
   }, [cardInfo]);
 
+  const cardGroups = [0, 1, 2, 3].map((i) =>
+    (formData.number.slice(i * 4, i * 4 + 4) || "").padEnd(4, "•"),
+  );
+
+  const displayExpiry = formData.expdate
+    ? `${formData.expdate.slice(0, 2)}${formData.expdate.length >= 2 ? "/" : ""}${formData.expdate.slice(2, 4)}`
+    : "MM/YY";
+
+  const holderName = userInfo
+    ? `${userInfo.name} ${userInfo.lastName}`.toUpperCase()
+    : "YOUR NAME";
+
   return (
     <TouchableWithoutFeedback onPress={Keyboard.dismiss}>
       <KeyboardAwareScrollView
@@ -86,22 +99,59 @@ const AddCart = () => {
         keyboardShouldPersistTaps="handled"
       >
         <View className="flex-1 p-5 mt-10">
-          <Text className="text-3xl font-medium mb-5">Add Card Details</Text>
+          <TouchableOpacity
+            className="absolute top-2.5 left-0 p-2"
+            onPress={() => router.back()}
+            accessibilityLabel="Back"
+          >
+            <Ionicons name="arrow-back" size={36} color="#000000" />
+          </TouchableOpacity>
+          <Text className="text-3xl font-medium mb-5 self-end">
+            Add Card Details
+          </Text>
 
-          <View className="relative w-full p-5 h-[210px] bg-linear-to-r from-cyan-400 to-blue-700 rounded-2xl">
-            <Text className="text-white font-bold text-3xl">{`${formData.number.slice(0, 4)}${formData.number.length >= 4 ? "-" : ""}${formData.number.slice(4, 8)}${formData.number.length >= 8 ? "-" : ""}${formData.number.slice(8, 12)}${formData.number.length >= 12 ? "-" : ""}${formData.number.slice(12, 16)}`}</Text>
+          <View className="mt-3 rounded-3xl overflow-hidden shadow-2xl">
+            <View className="bg-linear-to-br from-[#9252ff] via-[#c23a6b] to-[#ff5303] p-6 h-66 justify-between">
+              <View className="flex-row justify-between items-center">
+                <View className="flex-row">
+                  <View className="w-8 h-8 rounded-full bg-white/40" />
+                  <View className="w-8 h-8 rounded-full bg-white/20 -ml-3" />
+                </View>
+                <Text className="text-white font-bold text-base tracking-[3px]">
+                  VISA
+                </Text>
+              </View>
 
-            <Text className="absolute bottom-5 left-5 text-white font-medium">
-              {userInfo?.name.toUpperCase()} {userInfo?.lastName}
-            </Text>
-
-            <View className="absolute bottom-5 right-5 flex-row gap-6">
-              <Text className="text-white font-medium">
-                {formData.expdate.slice(0, 2)}
-                {formData.expdate.length >= 2 ? "/" : ""}
-                {formData.expdate.slice(2, 4)}
+              <Text className="text-white text-xl font-medium tracking-[5px]">
+                {cardGroups.join("  ")}
               </Text>
-              <Text className="text-white font-medium">{formData.cvv}</Text>
+
+              <View className="flex-row justify-between items-end">
+                <View>
+                  <Text className="text-white/50 text-[10px] mb-0.5 tracking-widest">
+                    CARD HOLDER
+                  </Text>
+                  <Text className="text-white font-semibold text-sm">
+                    {holderName}
+                  </Text>
+                </View>
+                <View className="items-center">
+                  <Text className="text-white/50 text-[10px] mb-0.5 tracking-widest">
+                    EXPIRES
+                  </Text>
+                  <Text className="text-white font-semibold text-sm">
+                    {displayExpiry}
+                  </Text>
+                </View>
+                <View className="items-center">
+                  <Text className="text-white/50 text-[10px] mb-0.5 tracking-widest">
+                    CVV
+                  </Text>
+                  <Text className="text-white font-semibold text-sm">
+                    {"•".repeat(formData.cvv.length) || "•••"}
+                  </Text>
+                </View>
+              </View>
             </View>
           </View>
 
